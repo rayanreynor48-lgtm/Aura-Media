@@ -15,15 +15,19 @@ Aplicación de escritorio para Windows 10/11 de 64 bits, creada con Python y PyS
 
 ## Ejecutar desde el código en Windows
 
-1. Instala Python 3.12 de 64 bits.
-2. Abre la carpeta del proyecto.
-3. Ejecuta `build_windows.bat` para crear el entorno e instalar dependencias; o ejecuta manualmente:
+**Requisito:** Python 3.13 o 3.11 de 64 bits. El script `build_windows.bat` detecta primero Python 3.13 y utiliza Python 3.11 como alternativa. No es necesario instalar Python 3.12.
 
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   python app.py
+Comprueba las versiones disponibles con `py --list`. Para comprobar Python 3.13, ejecuta `py -3.13 --version`.
+
+1. Descomprime el proyecto completo.
+2. Abre la carpeta descomprimida.
+3. Ejecuta `build_windows.bat`. El script crea `.venv`, instala las dependencias y genera el ejecutable.
+4. El resultado estará en `dist\AuraMedia.exe`.
+
+Para iniciar la aplicación desde el código sin compilar, después de que el paso de dependencias haya terminado, ejecuta desde CMD en la carpeta del proyecto:
+
+   ```cmd
+   .venv\Scripts\python.exe app.py
    ```
 
 ## Generar el EXE
